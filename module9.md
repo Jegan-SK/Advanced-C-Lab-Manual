@@ -65,7 +65,7 @@ int main() {
 
 Output:
 
-//paste your output here
+<img width="780" height="262" alt="image" src="https://github.com/user-attachments/assets/c3a89f66-ee2f-4def-bc4e-dda99921bea5" />
 
 
 
@@ -123,7 +123,7 @@ int main() {
 
 Output:
 
-//paste your output here
+<img width="785" height="151" alt="image" src="https://github.com/user-attachments/assets/9452ad18-266b-4474-90aa-044d63b1982b" />
 
 
 
@@ -180,7 +180,7 @@ int main() {
 
 Output:
 
-//paste your output here
+<img width="922" height="43" alt="image" src="https://github.com/user-attachments/assets/13b00d6e-9efe-42a0-addb-f4a74a54e5da" />
 
 
 Result:
@@ -242,7 +242,7 @@ int main() {
 
 Output:
 
-//paste your output here
+<img width="800" height="177" alt="image" src="https://github.com/user-attachments/assets/4b9d6dfd-2ac8-4273-aff2-21d11adeb1e5" />
 
 Result:
 Thus, the program to insert elements in queue using array is verified successfully.
@@ -332,7 +332,7 @@ int main() {
 
 Output:
 
-//paste your output here
+<img width="692" height="177" alt="image" src="https://github.com/user-attachments/assets/d47ee341-2ecd-462b-95e8-f89179bdc53b" />
 
 
 Result:
