@@ -16,7 +16,39 @@ Algorithm:
  
 Program:
 
-//type your code here
+```c
+#include <stdio.h>
+
+int main() {
+    int n;
+
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    if (n < 1) {
+        printf("Invalid input\n");
+        return 0;
+    }
+
+    switch (n) {
+        case 1:  printf("one\n");      break;
+        case 2:  printf("two\n");      break;
+        case 3:  printf("three\n");    break;
+        case 4:  printf("four\n");     break;
+        case 5:  printf("five\n");     break;
+        case 6:  printf("six\n");      break;
+        case 7:  printf("seven\n");    break;
+        case 8:  printf("eight\n");    break;
+        case 9:  printf("nine\n");     break;
+        case 10: printf("ten\n");      break;
+        case 11: printf("eleven\n");   break;
+        case 12: printf("twelve\n");   break;
+        case 13: printf("thirteen\n"); break;
+        default: printf("Greater than 13\n");
+    }
+    return 0;
+}
+```
 
 
 
@@ -47,7 +79,30 @@ Algorithm:
  
 Program:
 
-//type your code here
+```c
+#include <stdio.h>
+
+int main() {
+    char a[50];
+    char h;
+    int i, c;
+
+    printf("Enter a string: ");
+    scanf("%49s", a);
+
+    /* frequency of each digit 0 to 9 (ten integers) */
+    for (h = '0'; h <= '9'; h++) {
+        c = 0;
+        for (i = 0; a[i] != '\0'; i++) {
+            if (a[i] == h)
+                c++;
+        }
+        printf("%d ", c);
+    }
+    printf("\n");
+    return 0;
+}
+```
 
 
 
@@ -84,7 +139,65 @@ Free the memory allocated for each string in s Free the memory allocated for s
  
 Program:
 
-//type your code here
+```c
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+int cmp(const void *x, const void *y) {
+    return strcmp(*(char **)x, *(char **)y);
+}
+
+/* rearranges s into the next lexicographically greater permutation;
+   returns 0 if no such permutation exists */
+int next_permutation(int n, char **s) {
+    int i = n - 2, j, l, r;
+    char *t;
+
+    while (i >= 0 && strcmp(s[i], s[i + 1]) >= 0)
+        i--;
+    if (i < 0)
+        return 0;
+
+    j = n - 1;
+    while (strcmp(s[i], s[j]) >= 0)
+        j--;
+
+    t = s[i]; s[i] = s[j]; s[j] = t;
+
+    for (l = i + 1, r = n - 1; l < r; l++, r--) {
+        t = s[l]; s[l] = s[r]; s[r] = t;
+    }
+    return 1;
+}
+
+int main() {
+    char **s;
+    int n, i;
+
+    printf("Enter the number of strings: ");
+    scanf("%d", &n);
+
+    s = malloc(n * sizeof(char *));
+    for (i = 0; i < n; i++) {
+        s[i] = malloc(20 * sizeof(char));
+        scanf("%19s", s[i]);
+    }
+
+    qsort(s, n, sizeof(char *), cmp);   /* start from the smallest order */
+
+    printf("Permutations in lexicographical order:\n");
+    do {
+        for (i = 0; i < n; i++)
+            printf("%s%c", s[i], i == n - 1 ? '\n' : ' ');
+    } while (next_permutation(n, s));
+
+    for (i = 0; i < n; i++)
+        free(s[i]);
+    free(s);
+    return 0;
+}
+```
 
 
 
@@ -117,7 +230,34 @@ Algorithm:
  
 Program:
 
-//type your code here
+```c
+#include <stdio.h>
+
+int main() {
+    int n, i, j, min, len;
+
+    printf("Enter the value of n: ");
+    scanf("%d", &n);
+
+    len = n * 2 - 1;
+
+    for (i = 0; i < len; i++) {
+        for (j = 0; j < len; j++) {
+            /* minimum distance to any of the four borders */
+            min = i;
+            if (j < min)           min = j;
+            if (len - 1 - i < min) min = len - 1 - i;
+            if (len - 1 - j < min) min = len - 1 - j;
+
+            printf("%d", n - min);
+            if (j != len - 1)
+                printf(" ");
+        }
+        printf("\n");
+    }
+    return 0;
+}
+```
 
 
 
@@ -156,7 +296,23 @@ o	Call the square() function and display the result.
 
 Program:
 
-//type your code here
+```c
+#include <stdio.h>
+
+/* function without arguments, with return type */
+int square() {
+    int num;
+    printf("Enter a number: ");
+    scanf("%d", &num);
+    return num * num;
+}
+
+int main() {
+    int result = square();
+    printf("Square of the number = %d\n", result);
+    return 0;
+}
+```
 
 
 

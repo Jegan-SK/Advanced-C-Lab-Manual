@@ -12,7 +12,31 @@ Algorithm:
 5.	Call the max_of_four function with the input integers and store the result in the greater variable
  
 Program:
-//type your code here
+```c
+#include <stdio.h>
+
+int max_of_four(int a, int b, int c, int d) {
+    int max = a;
+    if (b > max)
+        max = b;
+    if (c > max)
+        max = c;
+    if (d > max)
+        max = d;
+    return max;
+}
+
+int main() {
+    int n1, n2, n3, n4, greater;
+
+    printf("Enter four integers: ");
+    scanf("%d %d %d %d", &n1, &n2, &n3, &n4);
+
+    greater = max_of_four(n1, n2, n3, n4);
+    printf("The greatest number is %d\n", greater);
+    return 0;
+}
+```
 
 Output:
 //paste your output here
@@ -36,7 +60,39 @@ Algorithm:
 7.	Call the calculate_the_max function with input values.
  
 Program:
-//type your code here
+```c
+#include <stdio.h>
+
+void calculate_the_max(int n, int k) {
+    int i, j;
+    int a = 0, o = 0, x = 0;
+
+    for (i = 1; i <= n; i++) {
+        for (j = i + 1; j <= n; j++) {
+            if ((i & j) > a && (i & j) < k)
+                a = i & j;
+            if ((i | j) > o && (i | j) < k)
+                o = i | j;
+            if ((i ^ j) > x && (i ^ j) < k)
+                x = i ^ j;
+        }
+    }
+
+    printf("Maximum AND value = %d\n", a);
+    printf("Maximum OR  value = %d\n", o);
+    printf("Maximum XOR value = %d\n", x);
+}
+
+int main() {
+    int n, k;
+
+    printf("Enter the values of n and k: ");
+    scanf("%d %d", &n, &k);
+
+    calculate_the_max(n, k);
+    return 0;
+}
+```
 
 Output:
 //paste your output here
@@ -59,7 +115,47 @@ Algorithm:
 5.	Use a for loop to iterate over the queries.
  
 Program:
-//type your code here
+```c
+#include <stdio.h>
+
+int shelarr[1100][1100];   /* shelarr[x][y] = pages of the y-th book on shelf x */
+int nobookarr[1100];       /* number of books on each shelf */
+
+int main() {
+    int noshel, noque;
+    int k, c = 0, i;
+    int x, y;
+
+    printf("Enter the number of shelves and number of queries: ");
+    scanf("%d %d", &noshel, &noque);
+
+    printf("Query types:\n");
+    printf("  1 x y : place a book with y pages on shelf x\n");
+    printf("  2 x y : print pages of the y-th book on shelf x\n");
+    printf("  3 x   : print number of books on shelf x\n");
+
+    for (i = 0; i < noque; i++) {
+        printf("Query %d: ", i + 1);
+        scanf("%d", &k);
+
+        if (k == 1) {
+            scanf("%d %d", &x, &y);
+            shelarr[x][nobookarr[x]] = y;
+            nobookarr[x]++;
+            c++;                           /* total number of books */
+        } else if (k == 2) {
+            scanf("%d %d", &x, &y);
+            printf("%d\n", shelarr[x][y]);
+        } else if (k == 3) {
+            scanf("%d", &x);
+            printf("%d\n", nobookarr[x]);
+        }
+    }
+
+    printf("Total number of books placed = %d\n", c);
+    return 0;
+}
+```
 
 Output:
 //paste your output here
@@ -86,7 +182,27 @@ Algorithm:
 
 
 Program:
-//type your code here
+```c
+#include <stdio.h>
+
+int main() {
+    int n, i, sum = 0;
+
+    printf("Enter the number of integers: ");
+    scanf("%d", &n);
+
+    int a[n];
+
+    printf("Enter %d integers: ", n);
+    for (i = 0; i < n; i++) {
+        scanf("%d", &a[i]);
+        sum += a[i];
+    }
+
+    printf("Sum of the integers = %d\n", sum);
+    return 0;
+}
+```
 
 Output:
 //paste your output here
@@ -120,7 +236,32 @@ o	If a character is not a space, it may belong to a word. If it's the first non-
 
 
 Program:
-//type your code here
+```c
+#include <stdio.h>
+#include <ctype.h>
+
+int main() {
+    char sentence[500];
+    int i, count = 0, inWord = 0;
+
+    printf("Enter a sentence: ");
+    fgets(sentence, sizeof(sentence), stdin);
+
+    for (i = 0; sentence[i] != '\0'; i++) {
+        if (!isspace((unsigned char)sentence[i])) {
+            if (!inWord) {          /* first non-space after a space / start */
+                count++;
+                inWord = 1;
+            }
+        } else {
+            inWord = 0;
+        }
+    }
+
+    printf("Number of words = %d\n", count);
+    return 0;
+}
+```
 
 Output:
 //paste your output here

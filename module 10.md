@@ -10,7 +10,67 @@ Algorithm:
  
 Program:
 
-//type your code here
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+struct node {
+    char data;
+    struct node *next;
+};
+
+struct node *head = NULL;
+
+void insert(char ch) {
+    struct node *newNode = (struct node *)malloc(sizeof(struct node));
+    struct node *temp;
+    newNode->data = ch;
+    newNode->next = NULL;
+    if (head == NULL) {
+        head = newNode;
+        return;
+    }
+    temp = head;
+    while (temp->next != NULL)
+        temp = temp->next;
+    temp->next = newNode;
+}
+
+/* returns position (starting from 1) of ch, or 0 if not found */
+int search(char ch) {
+    struct node *temp = head;
+    int pos = 1;
+    while (temp != NULL) {
+        if (temp->data == ch)
+            return pos;
+        temp = temp->next;
+        pos++;
+    }
+    return 0;
+}
+
+int main() {
+    char key;
+    int pos;
+
+    insert('a');
+    insert('b');
+    insert('c');
+    insert('d');
+    insert('e');
+    printf("Linked list: a -> b -> c -> d -> e\n");
+
+    printf("Enter the character to search: ");
+    scanf(" %c", &key);
+
+    pos = search(key);
+    if (pos)
+        printf("Element '%c' found at position %d\n", key, pos);
+    else
+        printf("Element '%c' not found in the list\n", key);
+    return 0;
+}
+```
 
 Output:
 
@@ -34,7 +94,61 @@ Algorithm:
  
 Program:
 
-//type your code here
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+struct node {
+    char data;
+    struct node *next;
+};
+
+struct node *head = NULL;
+
+/* inserts a new node with character data at the end of the list */
+void insert(char ch) {
+    struct node *newNode = (struct node *)malloc(sizeof(struct node));
+    struct node *temp;
+    newNode->data = ch;
+    newNode->next = NULL;
+
+    if (head == NULL) {
+        head = newNode;
+        return;
+    }
+    temp = head;
+    while (temp->next != NULL)
+        temp = temp->next;
+    temp->next = newNode;
+}
+
+void display() {
+    struct node *temp = head;
+    while (temp != NULL) {
+        printf("%c -> ", temp->data);
+        temp = temp->next;
+    }
+    printf("NULL\n");
+}
+
+int main() {
+    int n, i;
+    char ch;
+
+    printf("Enter the number of nodes to insert: ");
+    scanf("%d", &n);
+
+    for (i = 0; i < n; i++) {
+        printf("Enter character %d: ", i + 1);
+        scanf(" %c", &ch);
+        insert(ch);
+    }
+
+    printf("Linked list: ");
+    display();
+    return 0;
+}
+```
 
 Output:
 
@@ -58,7 +172,55 @@ Algorithm:
  
 Program:
 
-//type your code here
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+struct node {
+    int data;
+    struct node *prev;
+    struct node *next;
+};
+
+struct node *head = NULL;
+
+void insert(int value) {
+    struct node *newNode = (struct node *)malloc(sizeof(struct node));
+    struct node *temp;
+    newNode->data = value;
+    newNode->next = NULL;
+    newNode->prev = NULL;
+    if (head == NULL) {
+        head = newNode;
+        return;
+    }
+    temp = head;
+    while (temp->next != NULL)
+        temp = temp->next;
+    temp->next = newNode;
+    newNode->prev = temp;
+}
+
+void traverse() {
+    struct node *temp = head;
+    printf("Doubly linked list: NULL <-> ");
+    while (temp != NULL) {
+        printf("%d <-> ", temp->data);
+        temp = temp->next;
+    }
+    printf("NULL\n");
+}
+
+int main() {
+    insert(10);
+    insert(20);
+    insert(30);
+    insert(40);
+
+    traverse();
+    return 0;
+}
+```
 
 Output:
 
@@ -83,7 +245,72 @@ Algorithm:
  
 Program:
 
-//type your code here
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+struct node {
+    int data;
+    struct node *prev;
+    struct node *next;
+};
+
+struct node *head = NULL;
+
+void insert(int value) {
+    struct node *newNode = (struct node *)malloc(sizeof(struct node));
+    struct node *last;
+
+    newNode->data = value;
+    newNode->next = NULL;
+    newNode->prev = NULL;
+
+    if (head == NULL) {          /* list is empty */
+        head = newNode;
+        return;
+    }
+
+    last = head;                 /* find the last node */
+    while (last->next != NULL)
+        last = last->next;
+
+    last->next = newNode;
+    newNode->prev = last;
+}
+
+void display() {
+    struct node *temp = head;
+    printf("List (forward): ");
+    while (temp != NULL) {
+        printf("%d ", temp->data);
+        if (temp->next == NULL)
+            break;
+        temp = temp->next;
+    }
+    printf("\nList (backward): ");
+    while (temp != NULL) {
+        printf("%d ", temp->data);
+        temp = temp->prev;
+    }
+    printf("\n");
+}
+
+int main() {
+    int n, i, value;
+
+    printf("Enter the number of elements to insert: ");
+    scanf("%d", &n);
+
+    for (i = 0; i < n; i++) {
+        printf("Enter element %d: ", i + 1);
+        scanf("%d", &value);
+        insert(value);
+    }
+
+    display();
+    return 0;
+}
+```
 
 Output:
 
@@ -125,7 +352,93 @@ o	If the element is not found in any node, print a message indicating the elemen
 
 Program:
 
-//type your code here
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+struct node {
+    int data;
+    struct node *next;
+};
+
+struct node *head = NULL;
+
+void insert(int value) {
+    struct node *newNode = (struct node *)malloc(sizeof(struct node));
+    struct node *temp;
+    newNode->data = value;
+    newNode->next = NULL;
+    if (head == NULL) {
+        head = newNode;
+        return;
+    }
+    temp = head;
+    while (temp->next != NULL)
+        temp = temp->next;
+    temp->next = newNode;
+}
+
+void display() {
+    struct node *temp = head;
+    while (temp != NULL) {
+        printf("%d -> ", temp->data);
+        temp = temp->next;
+    }
+    printf("NULL\n");
+}
+
+void delete_element(int key) {
+    struct node *current, *prev;
+
+    if (head == NULL) {
+        printf("The list is empty\n");
+        return;
+    }
+
+    if (head->data == key) {          /* first node */
+        current = head;
+        head = head->next;
+        free(current);
+        printf("Element %d deleted\n", key);
+        return;
+    }
+
+    prev = head;
+    current = head->next;
+    while (current != NULL) {
+        if (current->data == key) {
+            prev->next = current->next;
+            free(current);
+            printf("Element %d deleted\n", key);
+            return;
+        }
+        prev = current;
+        current = current->next;
+    }
+    printf("Element %d is not present in the list\n", key);
+}
+
+int main() {
+    int key;
+
+    insert(10);
+    insert(20);
+    insert(30);
+    insert(40);
+    insert(50);
+
+    printf("Original list: ");
+    display();
+
+    printf("Enter the element to delete: ");
+    scanf("%d", &key);
+
+    delete_element(key);
+    printf("List after deletion: ");
+    display();
+    return 0;
+}
+```
 
 Output:
 

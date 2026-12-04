@@ -15,7 +15,47 @@ Algorithm:
  
 Program:
 
-//type your code here
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int data;
+    struct Node *next;
+};
+
+struct Node *head = NULL;
+
+void push(int x) {
+    struct Node *p = (struct Node *)malloc(sizeof(struct Node));
+    p->data = x;
+    p->next = head;
+    head = p;
+}
+
+void display() {
+    struct Node *p = head;
+    if (p == NULL) {
+        printf("Stack is empty\n");
+        return;
+    }
+    printf("Stack elements (top to bottom):\n");
+    while (p != NULL) {
+        printf("%d\n", p->data);
+        p = p->next;
+    }
+}
+
+int main() {
+    push(10);
+    push(20);
+    push(30);
+    push(40);
+
+    display();
+    return 0;
+}
+```
 
 Output:
 
@@ -40,7 +80,64 @@ Algorithm:
  
 Program:
 
-//type your code here
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int data;
+    struct Node *next;
+};
+
+struct Node *head = NULL;
+
+void push(int x) {
+    struct Node *p = (struct Node *)malloc(sizeof(struct Node));
+    p->data = x;
+    p->next = head;
+    head = p;
+}
+
+void pop() {
+    struct Node *temp;
+    if (head == NULL) {
+        printf("Stack is empty.\n");
+        return;
+    }
+    temp = head;
+    printf("Popped element: %d\n", temp->data);
+    head = head->next;
+    free(temp);
+}
+
+void display() {
+    struct Node *p = head;
+    if (p == NULL) {
+        printf("Stack is empty.\n");
+        return;
+    }
+    printf("Stack elements (top to bottom): ");
+    while (p != NULL) {
+        printf("%d ", p->data);
+        p = p->next;
+    }
+    printf("\n");
+}
+
+int main() {
+    push(10);
+    push(20);
+    push(30);
+    display();
+
+    pop();
+    display();
+    pop();
+    pop();
+    pop();
+    return 0;
+}
+```
 
 Output:
 
@@ -64,7 +161,53 @@ Algorithm:
  
 Program:
 
-//type your code here
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int data;
+    struct Node *next;
+};
+
+struct Node *front = NULL, *rear = NULL;
+
+void enqueue(int x) {
+    struct Node *p = (struct Node *)malloc(sizeof(struct Node));
+    p->data = x;
+    p->next = NULL;
+    if (front == NULL)
+        front = rear = p;
+    else {
+        rear->next = p;
+        rear = p;
+    }
+}
+
+void display() {
+    struct Node *temp = front;
+    if (temp == NULL) {
+        printf("Queue is empty\n");
+        return;
+    }
+    printf("Queue elements (front to rear): ");
+    while (temp != NULL) {
+        printf("%d ", temp->data);
+        temp = temp->next;
+    }
+    printf("\n");
+}
+
+int main() {
+    enqueue(10);
+    enqueue(20);
+    enqueue(30);
+    enqueue(40);
+
+    display();
+    return 0;
+}
+```
 
 Output:
 
@@ -90,7 +233,57 @@ Algorithm:
  
 Program:
 
-//type your code here
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int data;
+    struct Node *next;
+};
+
+struct Node *front = NULL, *rear = NULL;
+
+void enqueue(int x) {
+    struct Node *p = (struct Node *)malloc(sizeof(struct Node));
+    p->data = x;
+    p->next = NULL;
+
+    if (front == NULL) {          /* queue is empty */
+        front = rear = p;
+    } else {
+        rear->next = p;
+        rear = p;
+    }
+    printf("%d inserted into the queue\n", x);
+}
+
+void display() {
+    struct Node *temp = front;
+    printf("Queue elements (front to rear): ");
+    while (temp != NULL) {
+        printf("%d ", temp->data);
+        temp = temp->next;
+    }
+    printf("\n");
+}
+
+int main() {
+    int n, i, x;
+
+    printf("Enter the number of elements to insert: ");
+    scanf("%d", &n);
+
+    for (i = 0; i < n; i++) {
+        printf("Enter element %d: ", i + 1);
+        scanf("%d", &x);
+        enqueue(x);
+    }
+
+    display();
+    return 0;
+}
+```
 
 Output:
 
@@ -117,7 +310,53 @@ o	If the queue is not empty, return the data stored in the front node of the lin
 
 Program:
 
-//type your code here
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int data;
+    struct Node *next;
+};
+
+struct Node *front = NULL, *rear = NULL;
+
+void enqueue(int x) {
+    struct Node *p = (struct Node *)malloc(sizeof(struct Node));
+    p->data = x;
+    p->next = NULL;
+    if (front == NULL)
+        front = rear = p;
+    else {
+        rear->next = p;
+        rear = p;
+    }
+}
+
+/* returns the front element, or -1 if the queue is empty */
+int peek() {
+    if (front == NULL) {
+        printf("Queue is empty\n");
+        return -1;
+    }
+    return front->data;
+}
+
+int main() {
+    int value;
+
+    printf("Peek on an empty queue:\n");
+    peek();
+
+    enqueue(10);
+    enqueue(20);
+    enqueue(30);
+
+    value = peek();
+    printf("Peek element (front of the queue) = %d\n", value);
+    return 0;
+}
+```
 
 Output:
 

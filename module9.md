@@ -13,7 +13,55 @@ Algorithm:
  
 Program:
 
-//type your code here
+```c
+#include <stdio.h>
+
+#define MAX 5
+
+int stack[MAX];
+int top = -1;
+
+void push(int x) {
+    if (top == MAX - 1) {
+        printf("Stack Overflow\n");
+        return;
+    }
+    stack[++top] = x;
+}
+
+void pop() {
+    if (top == -1) {
+        printf("Stack Underflow\n");
+        return;
+    }
+    printf("Popped element: %d\n", stack[top--]);
+}
+
+void display() {
+    int i;
+    if (top == -1) {
+        printf("Stack is empty\n");
+        return;
+    }
+    printf("Stack elements (top to bottom):\n");
+    for (i = top; i >= 0; i--)
+        printf("%d\n", stack[i]);
+}
+
+int main() {
+    push(10);
+    push(20);
+    push(30);
+    push(40);
+
+    display();
+
+    pop();
+    printf("After pop:\n");
+    display();
+    return 0;
+}
+```
 
 Output:
 
@@ -36,7 +84,42 @@ Algorithm:
  
 Program:
 
-//type your code here
+```c
+#include <stdio.h>
+
+#define SIZE 5
+
+float stack[SIZE];
+int top = -1;
+
+void push(float x) {
+    if (top == SIZE - 1) {
+        printf("Stack Overflow: cannot push %.2f\n", x);
+        return;
+    }
+    stack[++top] = x;
+    printf("%.2f pushed into the stack\n", x);
+}
+
+int main() {
+    int n, i;
+    float x;
+
+    printf("Enter the number of elements to push: ");
+    scanf("%d", &n);
+
+    for (i = 0; i < n; i++) {
+        printf("Enter element %d: ", i + 1);
+        scanf("%f", &x);
+        push(x);
+    }
+
+    printf("\nStack elements (top to bottom):\n");
+    for (i = top; i >= 0; i--)
+        printf("%.2f\n", stack[i]);
+    return 0;
+}
+```
 
 Output:
 
@@ -62,7 +145,38 @@ Algorithm:
  
 Program:
 
-//type your code here
+```c
+#include <stdio.h>
+
+#define MAX 10
+
+int queue[MAX];
+int rear = -1, front = -1, i;
+
+void display() {
+    if (front == -1) {
+        printf("Queue is empty\n");
+        return;
+    }
+    printf("Queue elements: ");
+    for (i = front; i <= rear; i++)
+        printf("%d ", queue[i]);
+    printf("\n");
+}
+
+int main() {
+    /* initialise the queue with some elements */
+    queue[0] = 10;
+    queue[1] = 20;
+    queue[2] = 30;
+    queue[3] = 40;
+    front = 0;
+    rear = 3;
+
+    display();
+    return 0;
+}
+```
 
 Output:
 
@@ -86,7 +200,45 @@ Algorithm:
 
 Program:
 
-//type your code here
+```c
+#include <stdio.h>
+
+#define SIZE 5
+
+float queue[SIZE];
+int rear = -1, front = -1;
+
+void enqueue(float x) {
+    if (rear == SIZE - 1) {
+        printf("Queue Overflow: cannot insert %.2f\n", x);
+        return;
+    }
+    if (front == -1)
+        front = 0;
+    queue[++rear] = x;
+    printf("%.2f inserted into the queue\n", x);
+}
+
+int main() {
+    int n, i;
+    float x;
+
+    printf("Enter the number of elements to insert: ");
+    scanf("%d", &n);
+
+    for (i = 0; i < n; i++) {
+        printf("Enter element %d: ", i + 1);
+        scanf("%f", &x);
+        enqueue(x);
+    }
+
+    printf("\nQueue elements: ");
+    for (i = front; i <= rear && front != -1; i++)
+        printf("%.2f ", queue[i]);
+    printf("\n");
+    return 0;
+}
+```
 
 Output:
 
@@ -121,7 +273,62 @@ o	After deletion, check if the front pointer has passed the rear pointer (front 
 
 Program:
 
-//type your code here
+```c
+#include <stdio.h>
+
+#define SIZE 5
+
+int queue[SIZE];
+int front = -1, rear = -1;
+
+void enqueue(int x) {
+    if (rear == SIZE - 1) {
+        printf("Queue Overflow\n");
+        return;
+    }
+    if (front == -1)
+        front = 0;
+    queue[++rear] = x;
+}
+
+void dequeue() {
+    if (front == -1) {
+        printf("Queue is empty\n");
+        return;
+    }
+    printf("Deleted element: %d\n", queue[front]);
+    front++;
+    if (front > rear)          /* queue became empty */
+        front = rear = -1;
+}
+
+void display() {
+    int i;
+    if (front == -1) {
+        printf("Queue is empty\n");
+        return;
+    }
+    printf("Queue elements: ");
+    for (i = front; i <= rear; i++)
+        printf("%d ", queue[i]);
+    printf("\n");
+}
+
+int main() {
+    enqueue(10);
+    enqueue(20);
+    enqueue(30);
+    display();
+
+    dequeue();
+    display();
+    dequeue();
+    dequeue();
+    display();
+    dequeue();
+    return 0;
+}
+```
 
 Output:
 
