@@ -46,7 +46,7 @@ int main() {
 
 Output:
 
-//paste your output here
+<img width="1077" height="182" alt="image" src="https://github.com/user-attachments/assets/ff1154ec-7fe7-40c1-9443-4eb9c3f95203" />
 
 
 Result:
@@ -103,7 +103,7 @@ int main() {
 Output:
 
 
-//paste your output here
+<img width="715" height="68" alt="image" src="https://github.com/user-attachments/assets/1058bef9-8f6b-4451-9014-be017d8112ec" />
 
 
 
@@ -168,7 +168,7 @@ int main() {
 Output:
 
 
-//paste your output here
+<img width="780" height="117" alt="image" src="https://github.com/user-attachments/assets/b88c5548-cca2-492c-b042-b9eed90ccd34" />
 
 
 
@@ -247,7 +247,7 @@ int main() {
 Output:
 
 
-//paste your output here
+<img width="795" height="195" alt="image" src="https://github.com/user-attachments/assets/afa2d41d-851b-4172-9987-3f5194521b26" />
 
 
 
@@ -329,19 +329,10 @@ int main() {
     return 0;
 }
 ```
-
-
-
-
 Output:
 
 
-//paste your output here
-
-
-
-
-
+<img width="852" height="197" alt="image" src="https://github.com/user-attachments/assets/310825ec-24ae-40b8-af27-62f79b6ea04f" />
 
 Result:
 Thus, the program is verified successfully
