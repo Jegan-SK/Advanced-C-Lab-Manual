@@ -74,7 +74,7 @@ int main() {
 
 Output:
 
-//paste your output here
+<img width="716" height="85" alt="image" src="https://github.com/user-attachments/assets/e768c4a5-f9f8-4959-b177-d7d08e4cd202" />
 
 
 
@@ -152,7 +152,7 @@ int main() {
 
 Output:
 
-//paste your output here
+<img width="1005" height="108" alt="image" src="https://github.com/user-attachments/assets/e1890d35-021f-487b-bebb-28bd1b4e1014" />
 
  
 Result:
@@ -224,7 +224,7 @@ int main() {
 
 Output:
 
-//paste your output here
+<img width="1047" height="48" alt="image" src="https://github.com/user-attachments/assets/32c61b13-44b3-48d5-a336-d66153f37859" />
 
 
 Result:
@@ -314,7 +314,7 @@ int main() {
 
 Output:
 
-//paste your output here
+<img width="1030" height="121" alt="image" src="https://github.com/user-attachments/assets/560eb3c5-6fa7-4f17-8731-a8fda846af2a" />
 
 
 Result:
@@ -442,7 +442,7 @@ int main() {
 
 Output:
 
-//paste your output here
+<img width="905" height="107" alt="image" src="https://github.com/user-attachments/assets/514d4b90-1103-495e-9f11-65ddd9c237ee" />
 
 
 
