@@ -59,7 +59,7 @@ int main() {
 
 Output:
 
-//paste your output here
+<img width="607" height="130" alt="image" src="https://github.com/user-attachments/assets/0871298d-bed5-4f4e-bcf3-80bb165fce8c" />
 
 
 Result:
@@ -141,7 +141,7 @@ int main() {
 
 Output:
 
-//paste your output here
+<img width="757" height="152" alt="image" src="https://github.com/user-attachments/assets/336166ed-0113-4faa-97c6-038468794be7" />
 
 
 
@@ -211,7 +211,7 @@ int main() {
 
 Output:
 
-//paste your output here
+<img width="803" height="43" alt="image" src="https://github.com/user-attachments/assets/c3c2956a-4f1e-46ea-8901-633d4c16547c" />
 
 Result:
 Thus, the program to display queue elements using linked list is verified successfully.
@@ -287,7 +287,7 @@ int main() {
 
 Output:
 
-//paste your output here
+<img width="872" height="153" alt="image" src="https://github.com/user-attachments/assets/4d3e0572-3aa4-4162-8426-0e1c1f408722" />
 
 Result:
 Thus, the program to insert elements in queue using linked list is verified successfully.
@@ -360,7 +360,7 @@ int main() {
 
 Output:
 
-//paste your output here
+<img width="913" height="120" alt="image" src="https://github.com/user-attachments/assets/861815ff-9aac-48d3-85e4-a635164e0cb6" />
 
 
 
