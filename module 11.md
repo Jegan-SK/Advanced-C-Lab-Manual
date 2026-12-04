@@ -39,7 +39,7 @@ int main() {
 ```
 
 Output:
-//paste your output here
+<img width="761" height="70" alt="image" src="https://github.com/user-attachments/assets/3f22ff2e-df3b-4484-8437-92bf0f13174a" />
 
 Result:
 Thus, the program  that create a function to find the greatest number is verified successfully.
@@ -95,7 +95,7 @@ int main() {
 ```
 
 Output:
-//paste your output here
+<img width="662" height="113" alt="image" src="https://github.com/user-attachments/assets/8b5c4ba6-5a78-4b40-89f0-81b934b6c471" />
 
 Result:
 Thus, the program to print the maximum values for the AND, OR and XOR comparisons
@@ -158,7 +158,7 @@ int main() {
 ```
 
 Output:
-//paste your output here
+<img width="842" height="260" alt="image" src="https://github.com/user-attachments/assets/dcedde77-1f6a-49e4-916d-53e200ca9206" />
 
 
 Result:
@@ -205,7 +205,7 @@ int main() {
 ```
 
 Output:
-//paste your output here
+<img width="733" height="83" alt="image" src="https://github.com/user-attachments/assets/d8ebef0f-3886-4a71-9fcb-57335a409019" />
 
  
 
@@ -264,7 +264,7 @@ int main() {
 ```
 
 Output:
-//paste your output here
+<img width="798" height="58" alt="image" src="https://github.com/user-attachments/assets/6ff11b7a-f95e-4560-bdc1-3676d35e2c50" />
 
 
 
