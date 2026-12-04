@@ -56,12 +56,7 @@ int main() {
 Output:
 
 
-//paste your output here
-
-
-
-
-
+<img width="791" height="70" alt="image" src="https://github.com/user-attachments/assets/1c516890-6d9f-487d-b5b6-cd52ec39fbaf" />
 
 Result:
 Thus, the program is verified successfully
@@ -110,11 +105,7 @@ int main() {
 Output:
 
 
-//paste your output here
-
-
-
-
+<img width="708" height="67" alt="image" src="https://github.com/user-attachments/assets/c094634f-4c63-4cc8-99d4-4be0f8e5e5e7" />
 
 
 Result:
@@ -205,7 +196,7 @@ int main() {
 Output:
 
 
-//paste your output here
+<img width="740" height="262" alt="image" src="https://github.com/user-attachments/assets/99be0505-b9ad-4665-a9e2-0675cec54c79" />
 
 
 
@@ -265,10 +256,7 @@ int main() {
 Output:
 
 
-//paste your output here
-
-
-
+<img width="720" height="197" alt="image" src="https://github.com/user-attachments/assets/2cbd4de8-4783-4bd8-bbd0-315594142175" />
 
 
 
@@ -320,10 +308,7 @@ int main() {
 Output:
 
 
-//paste your output here
-
-
-
+<img width="782" height="72" alt="image" src="https://github.com/user-attachments/assets/10150c95-c5a6-43e4-a281-6b3c8088c682" />
 
 
 
